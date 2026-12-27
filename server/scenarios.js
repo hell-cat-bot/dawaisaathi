@@ -1,0 +1,293 @@
+// Realistic Indian household baseline + 3 Pre-Baked 1-Click Judge Demo Scenarios (0 API credits burned).
+
+/** Last 7 calendar days ending today, with weekday labels that always match their dates. */
+function buildSeedDriftTimeline(now = new Date()) {
+  const base = [
+    { status: 'GREEN', adherence_pct: 100, missed_doses: 0, symptoms: [], note: 'All 4 doses taken on time.' },
+    { status: 'GREEN', adherence_pct: 100, missed_doses: 0, symptoms: [], note: 'Morning call answered in 4 seconds. No safety flags.' },
+    { status: 'GREEN', adherence_pct: 100, missed_doses: 0, symptoms: [], note: 'Waited 50 minutes before chai after Thyronorm.' },
+    {
+      status: 'AMBER',
+      adherence_pct: 75,
+      missed_doses: 1,
+      symptoms: ['mild dizziness'],
+      note: 'Mild morning dizziness after standing up; the afternoon dose was missed.',
+    },
+    {
+      status: 'AMBER',
+      adherence_pct: 100,
+      missed_doses: 0,
+      symptoms: ['mild dizziness'],
+      note: 'Second morning of mild dizziness. Aarav was informed and asked to call in the evening.',
+    },
+    {
+      status: 'GREEN',
+      adherence_pct: 100,
+      missed_doses: 0,
+      symptoms: [],
+      note: 'Felt rested. Thyronorm strip counted at 3 tablets.',
+    },
+    {
+      status: 'GREEN',
+      adherence_pct: 100,
+      missed_doses: 0,
+      symptoms: [],
+      note: 'Today — no doses missed so far. Morning check-in is ready.',
+    },
+  ];
+  return base.map((entry, idx) => {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (base.length - 1 - idx));
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return {
+      day: d.toLocaleDateString('en-IN', { weekday: 'short' }),
+      date: `${yyyy}-${mm}-${dd}`,
+      ...entry,
+    };
+  });
+}
+
+export function createInitialHouseholdState() {
+  const now = new Date();
+  const seedCallAt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 21, 34, 0);
+  return {
+    profile: {
+      parent_name: 'Kamla Devi',
+      parent_age: 68,
+      parent_city: 'Guwahati, Assam',
+      child_name: 'Aarav Sharma',
+      child_city: 'Bengaluru',
+      language_code: 'hi-IN',
+      language_name: 'Hindi',
+      family_voice_enabled: false,
+      family_voice_label: 'Aarav (Son) — Consented Voice',
+      chemist_name: 'Sharma Medical Hall',
+      chemist_phone: '919864012345',
+      home_address: 'House 14, Zoo Road Tiniali, Guwahati 781024',
+    },
+    medications: [
+      {
+        medication_id: 'med_thyro_001',
+        brand_name: 'Thyronorm',
+        active_salts: ['Levothyroxine Sodium'],
+        dose_mg: 0.05,
+        dose_display: '50 mcg',
+        timing_rule: 'AC',
+        period: 'morning',
+        schedule_times: ['07:30'],
+        strip_size: 10,
+        pills_remaining: 3,
+        refill_flag_open: true,
+        ocr_confidence: 0.98,
+        verified_by_user: true,
+        taken_today: false,
+      },
+      {
+        medication_id: 'med_glyco_002',
+        brand_name: 'Glycomet-GP',
+        active_salts: ['Glimepiride', 'Metformin'],
+        dose_mg: 501,
+        dose_display: '1/500 mg',
+        timing_rule: 'AC',
+        period: 'morning',
+        schedule_times: ['08:15'],
+        strip_size: 15,
+        pills_remaining: 5,
+        refill_flag_open: false,
+        ocr_confidence: 0.96,
+        verified_by_user: true,
+        taken_today: false,
+      },
+      {
+        medication_id: 'med_telma_003',
+        brand_name: 'Telma',
+        active_salts: ['Telmisartan'],
+        dose_mg: 40,
+        dose_display: '40 mg',
+        timing_rule: 'PC',
+        period: 'afternoon',
+        schedule_times: ['13:30'],
+        strip_size: 15,
+        pills_remaining: 11,
+        refill_flag_open: false,
+        ocr_confidence: 0.95,
+        verified_by_user: true,
+        taken_today: false,
+      },
+      {
+        medication_id: 'med_atorva_004',
+        brand_name: 'Atorva',
+        active_salts: ['Atorvastatin'],
+        dose_mg: 20,
+        dose_display: '20 mg',
+        timing_rule: 'HS',
+        period: 'night',
+        schedule_times: ['21:30'],
+        strip_size: 15,
+        pills_remaining: 9,
+        refill_flag_open: false,
+        ocr_confidence: 0.97,
+        verified_by_user: true,
+        taken_today: false,
+      },
+    ],
+    drift_timeline: buildSeedDriftTimeline(now),
+    call_logs: [
+      {
+        log_id: 'call_log_seed_01',
+        timestamp: seedCallAt.toISOString(),
+        language: 'hi-IN',
+        scenario: 'Night Routine Check-In',
+        parent_utterance: 'Haan beta, dinner ke baad Atorva 20 le liya. Neend acchi aa rahi hai.',
+        assistant_reply: 'Bahut badhiya Maa! Shubh ratri, kal subah 7:30 baje phir baat karenge.',
+        dose_confirmed: true,
+        adherence_confidence: 0.96,
+        reported_pill_count: 9,
+        expected_pill_count: 9,
+        pill_discrepancy_flagged: false,
+        foods_reported: ['dal roti'],
+        food_conflicts_triggered: [],
+        symptoms_reported: [],
+        triage_level: 'GREEN',
+        english_summary: 'Bedtime Atorva 20 mg confirmed after dinner. Physical strip count matches (9 tablets remaining). No symptoms.',
+        pipeline_slip: {
+          mode: 'cached_demo',
+          saaras_asr_ms: 380,
+          sarvam_105b_ms: 520,
+          safety_brain_ms: 2,
+          prism_gate_ms: 74,
+          bulbul_tts_ms: 295,
+          mayura_translate_ms: 145,
+        },
+      },
+    ],
+    duplicate_salt_alerts: [],
+    last_triage: null,
+    last_pipeline_slip: {
+      mode: 'cached_demo',
+      saaras_asr_ms: 380,
+      sarvam_105b_ms: 520,
+      safety_brain_ms: 2,
+      prism_gate_ms: 74,
+      bulbul_tts_ms: 295,
+      mayura_translate_ms: 145,
+    },
+  };
+}
+
+export const PREBAKED_SCENARIOS = {
+  morning_chai_bluff: {
+    id: 'morning_chai_bluff',
+    title: '8:00 AM Dose Call + Kadak Chai Conflict + Pill Bluff',
+    badge: 'Hindi · 0 Credits',
+    language_code: 'hi-IN',
+    medication_id: 'med_thyro_001',
+    parent_utterance: 'Haan beta, abhi Thyronorm goli le li aur kadak chai aur paratha kha liya. Patte mein 5 goli bachi hai.',
+    extracted: {
+      dose_confirmed: true,
+      reported_pill_count: 5,
+      foods_reported: ['kadak chai', 'paratha'],
+      symptoms_reported: [],
+      skipped_meal: false,
+    },
+    prism_adherence_confidence: 0.62,
+    assistant_reply_local:
+      'माँ, थायरोनॉर्म की गोली के बाद कम से कम पैंतालीस मिनट रुककर चाय पिएँ, तभी दवाई पूरा असर करेगी। और पत्ते में पाँच गोली दिख रही है जबकि दो होनी चाहिए थीं — कल परसों शायद गोली छूट गई थी, मैंने आरव को प्यार से बता दिया है।',
+    assistant_reply_en:
+      'Morning Thyronorm confirmed, but kadak chai was taken right after — advised 45-minute separation. Physical strip count (5 pills) exceeds expected (2 pills), flagging possible missed doses this week.',
+    simulated_slip: {
+      mode: 'cached_demo',
+      voice_agent_sdk_ms: 112,
+      saaras_asr_ms: 410,
+      sarvam_105b_ms: 590,
+      safety_brain_ms: 3,
+      prism_gate_ms: 82,
+      bulbul_tts_ms: 325,
+      mayura_translate_ms: 168,
+    },
+  },
+
+  blurry_duplicate_rx: {
+    id: 'blurry_duplicate_rx',
+    title: 'Blurry OCR Refusal + Istamet / Janumet Duplicate Salt Catch',
+    badge: 'Bengali / Assamese · 0 Credits',
+    language_code: 'bn-IN',
+    raw_prescription_note: 'Dr. Sen Clinic Slip #2 (Handwritten): Tab Istamet 50/500 BD, Tab Janumet 50/500 OD, Tab Thyronorm 5? mcg (smudged ink)',
+    parsed_items: [
+      {
+        medication_id: 'rx_scan_istamet',
+        brand_name: 'Istamet',
+        dose_display: '50/500 mg',
+        dose_mg: 550,
+        timing_rule: 'PC',
+        period: 'morning',
+        schedule_times: ['08:30', '20:30'],
+        strip_size: 15,
+        pills_remaining: 15,
+        ocr_confidence: 0.94,
+      },
+      {
+        medication_id: 'rx_scan_janumet',
+        brand_name: 'Janumet',
+        dose_display: '50/500 mg',
+        dose_mg: 550,
+        timing_rule: 'PC',
+        period: 'night',
+        schedule_times: ['20:30'],
+        strip_size: 15,
+        pills_remaining: 15,
+        ocr_confidence: 0.92,
+      },
+      {
+        medication_id: 'rx_scan_thyro_blur',
+        brand_name: 'Thyronorm',
+        dose_display: '5? mcg (blurry)',
+        dose_mg: 0.05,
+        timing_rule: 'AC',
+        period: 'morning',
+        schedule_times: ['07:30'],
+        strip_size: 10,
+        pills_remaining: 10,
+        ocr_confidence: 0.54,
+      },
+    ],
+    simulated_slip: {
+      mode: 'cached_demo',
+      doc_ai_vision_ms: 640,
+      sarvam_105b_ms: 480,
+      safety_brain_ms: 2,
+      prism_gate_ms: 78,
+    },
+  },
+
+  dizzy_red_alert: {
+    id: 'dizzy_red_alert',
+    title: 'Dizzy + Sweating After Skipped Meal (Glimepiride Red Alert)',
+    badge: 'Tamil · 0 Credits',
+    language_code: 'ta-IN',
+    medication_id: 'med_glyco_002',
+    parent_utterance: 'Kalaile saapdala, Glycomet-GP potten, ippo romba mayakkam (dizzy) matrum vervai (sweating) varudhu.',
+    extracted: {
+      dose_confirmed: true,
+      reported_pill_count: 4,
+      foods_reported: ['skipped meal'],
+      symptoms_reported: ['dizzy', 'sweating'],
+      skipped_meal: true,
+    },
+    prism_adherence_confidence: 0.95,
+    assistant_reply_local:
+      'அம்மா, கிளைகோமெட்-ஜிபி சாப்பிடாமல் எடுத்ததால் சர்க்கரை குறைந்திருக்கலாம். உடனடியாக ஆரவ்-க்கு SOS அலர்ட் அனுப்பியுள்ளேன் — உடனே சர்க்கரை பரிசோதனை செய்யுங்கள், மயக்கம் அதிகமானால் 108-க்கு அழைக்கவும்.',
+    assistant_reply_en:
+      'RED TRIAGE ALERT: Parent reported dizziness and sweating after taking Glycomet-GP (Glimepiride) without breakfast. Immediate Family SOS dispatched and 108 emergency guidance spoken. Non-diagnostic safety monitor.',
+    simulated_slip: {
+      mode: 'cached_demo',
+      saaras_asr_ms: 395,
+      sarvam_105b_ms: 540,
+      safety_brain_ms: 3,
+      prism_gate_ms: 91,
+      bulbul_tts_ms: 310,
+      mayura_translate_ms: 155,
+    },
+  },
+};

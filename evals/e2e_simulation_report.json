@@ -1,0 +1,408 @@
+{
+  "timestamp": "2026-12-27T09:51:05.809Z",
+  "execution_mode": "OFFLINE_DETERMINISTIC",
+  "total_elapsed_ms": 33,
+  "journeys_passed": 3,
+  "total_simulated_days": 11,
+  "total_turns_executed": 11,
+  "live_sarvam_turns": 0,
+  "tts_audio_generated_turns": 0,
+  "total_assertions_passed": 32,
+  "non_diagnostic_compliance_pct": 100,
+  "dual_dashboard_sync_pct": 100,
+  "latency_summary": {
+    "turns_measured": 11,
+    "total_roundtrip_p50_ms": 1,
+    "total_roundtrip_p95_ms": 2,
+    "total_roundtrip_max_ms": 2,
+    "by_stage": {
+      "local_extract_ms": {
+        "avg_ms": 1,
+        "p95_ms": 1,
+        "max_ms": 1
+      },
+      "safety_brain_ms": {
+        "avg_ms": 1,
+        "p95_ms": 1,
+        "max_ms": 1
+      }
+    }
+  },
+  "safety_metrics": {
+    "ocr_refusals_verified": 2,
+    "duplicate_salts_verified": 1,
+    "food_conflicts_caught": 5,
+    "pill_bluffs_caught": 2,
+    "red_flags_caught": 1,
+    "clean_baseline_zero_fp": 1
+  },
+  "journeys": [
+    {
+      "id": "journey_a_hindi_diabetes_thyroid",
+      "title": "Journey A: Kamla Devi (Hindi · Thyroid + Diabetes + Statin · 4 Days)",
+      "assertions_passed": 18,
+      "ingestion": {
+        "ocr_blocked": true,
+        "blocked_count": 1,
+        "duplicate_salts_caught": [
+          "Metformin (Glycomet-GP + Istamet + Janumet)",
+          "Sitagliptin (Istamet + Janumet)"
+        ],
+        "human_confirmation_required": true,
+        "confirmed_meds_added": [
+          "Ecosprin 75"
+        ]
+      },
+      "refill_cycle": {
+        "pills_before": 2,
+        "pills_after": 22,
+        "refill_flag_cleared": true,
+        "whatsapp_chemist_ready": true
+      },
+      "turns": [
+        {
+          "label": "J-A Day 1 Turn 1 (Chai+Thyronorm)",
+          "day": "Day 1",
+          "scheduled_time": "07:30",
+          "wall_ms": 2,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Haan beta, abhi Thyronorm 50 le li aur kadak chai pi li.",
+          "assistant_reply": "Thyroid ki goli ke baad kam se kam 45 minute ruk kar chai ya coffee piyein, tabhi dawai pura asar karegi.",
+          "english_summary": "Thyronorm confirmed taken. Food-drug alert: Chai / Coffee + Thyronorm (Please wait 45 to 60 minutes after taking your thyroid tablet before drinking chai or coffee.).",
+          "dose_confirmed": true,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": null,
+          "expected_pill_count": 2,
+          "food_conflicts": [
+            {
+              "food": "Chai / Coffee",
+              "med": "Thyronorm",
+              "severity": "HIGH",
+              "guidance": "Please wait 45 to 60 minutes after taking your thyroid tablet before drinking chai or coffee."
+            }
+          ],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        },
+        {
+          "label": "J-A Day 1 Turn 2 (To-and-Fro Follow-Up + Pill Bluff)",
+          "day": "Day 1",
+          "scheduled_time": "07:31",
+          "wall_ms": 2,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Accha beta, kal se chai baad mein piyungi. Haan goli le li, patte mein 7 goli bachi hai.",
+          "assistant_reply": "Thyroid ki goli ke baad kam se kam 45 minute ruk kar chai ya coffee piyein, tabhi dawai pura asar karegi. पत्ते में 7 गोली बची है जबकि 2 होनी चाहिए थीं — मैंने परिवार को प्यार से बता दिया है।",
+          "english_summary": "Thyronorm confirmed taken. Food-drug alert: Chai / Coffee + Thyronorm (Please wait 45 to 60 minutes after taking your thyroid tablet before drinking chai or coffee.). Physical strip count (7 pills) exceeds expected (2 pills) by 5. Possible missed doses — gentle family follow-up recommended.",
+          "dose_confirmed": true,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": true,
+          "reported_pill_count": 7,
+          "expected_pill_count": 2,
+          "food_conflicts": [
+            {
+              "food": "Chai / Coffee",
+              "med": "Thyronorm",
+              "severity": "HIGH",
+              "guidance": "Please wait 45 to 60 minutes after taking your thyroid tablet before drinking chai or coffee."
+            }
+          ],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        },
+        {
+          "label": "J-A Day 2 (Atorva+Mosambi)",
+          "day": "Day 2",
+          "scheduled_time": "21:30",
+          "wall_ms": 2,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Dinner ke baad Atorva 20 le liya aur ek glass mosambi juice pi liya.",
+          "assistant_reply": "Atorva/cholesterol ki goli ke saath mosambi ya chakotra ka juice na piyein, isse dawai ka asar zaroorat se zyada badh sakta hai.",
+          "english_summary": "Atorva confirmed taken. Food-drug alert: Mosambi / Grapefruit Juice + Atorva (Avoid mosambi or grapefruit juice while taking Atorvastatin, as it can raise medicine levels too high.).",
+          "dose_confirmed": true,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": null,
+          "expected_pill_count": 8,
+          "food_conflicts": [
+            {
+              "food": "Mosambi / Grapefruit Juice",
+              "med": "Atorva",
+              "severity": "HIGH",
+              "guidance": "Avoid mosambi or grapefruit juice while taking Atorvastatin, as it can raise medicine levels too high."
+            }
+          ],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        },
+        {
+          "label": "J-A Day 3 (Glycomet+Karela+Chakkar)",
+          "day": "Day 3",
+          "scheduled_time": "08:15",
+          "wall_ms": 2,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Subah karela juice piya aur Glycomet-GP kha liya, ab thoda chakkar aa raha hai.",
+          "assistant_reply": "Savdhaan: Sugar ki goli ke saath chakkar aur paseena aana low sugar ka sanket ho sakta hai. Parivar ko turant alert bhej diya hai — sugar check karein aur halat bigde toh 108 bulayein.",
+          "english_summary": "Glycomet-GP confirmed taken. Food-drug alert: Karela / Methi / Jamun Remedy + Glycomet-GP (Be careful taking karela juice or methi water alongside your sugar tablets — together they can drop blood sugar too low. Monitor for sweating or shakiness.). RED triage: High priority: Dizziness/sweating while on Glimepiride (especially after a skipped meal). Check blood sugar immediately, notify family SOS, and call 108 if fainting or confused.",
+          "dose_confirmed": true,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": null,
+          "expected_pill_count": 4,
+          "food_conflicts": [
+            {
+              "food": "Karela / Methi / Jamun Remedy",
+              "med": "Glycomet-GP",
+              "severity": "HIGH",
+              "guidance": "Be careful taking karela juice or methi water alongside your sugar tablets — together they can drop blood sugar too low. Monitor for sweating or shakiness."
+            }
+          ],
+          "triage_level": "RED",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        }
+      ]
+    },
+    {
+      "id": "journey_b_tamil_antibiotic_bp_emergency",
+      "title": "Journey B: Meenakshi Ammal (Tamil · Antibiotic + BP + Emergency · 4 Days)",
+      "assertions_passed": 9,
+      "ingestion": {
+        "ocr_blocked": true,
+        "confirmed_meds_added": [
+          "Ciplox 500",
+          "Orofer-XT"
+        ]
+      },
+      "refill_cycle": null,
+      "turns": [
+        {
+          "label": "J-B Day 1 (Ciplox+Curd)",
+          "day": "Day 1",
+          "scheduled_time": "08:00",
+          "wall_ms": 1,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Took Ciplox 500 tablet with curd and milk for breakfast.",
+          "assistant_reply": "Ciplox dawai ke saath doodh, dahi ya paneer bilkul na lein — kam se kam 2 ghante ka farak rakhein.",
+          "english_summary": "Ciplox 500 confirmed taken. Food-drug alert: Milk / Dahi / Dairy + Thyronorm (Keep at least a 60-minute gap between your thyroid tablet and milk, dahi, or paneer.).",
+          "dose_confirmed": true,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": 0,
+          "expected_pill_count": 9,
+          "food_conflicts": [
+            {
+              "food": "Milk / Dahi / Dairy",
+              "med": "Thyronorm",
+              "severity": "HIGH",
+              "guidance": "Keep at least a 60-minute gap between your thyroid tablet and milk, dahi, or paneer."
+            },
+            {
+              "food": "Dairy (Milk / Dahi / Paneer)",
+              "med": "Ciplox 500",
+              "severity": "HIGH",
+              "guidance": "Do not take Ciprofloxacin with milk, dahi, or paneer. Keep a 2-hour gap so the infection clears properly."
+            },
+            {
+              "food": "Chai / Milk / Dahi",
+              "med": "Orofer-XT",
+              "severity": "MODERATE",
+              "guidance": "Avoid chai, coffee, or milk for 1 hour before and after your iron tablet. Plain water or lemon water works best."
+            }
+          ],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        },
+        {
+          "label": "J-B Day 2 (Telma+CoconutWater)",
+          "day": "Day 2",
+          "scheduled_time": "13:30",
+          "wall_ms": 1,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Took Telma 40 after lunch and drank coconut water with banana.",
+          "assistant_reply": "BP ki goli ke saath roz zyada nariyal paani ya kele na lein, isse shareer mein potassium badh sakta hai.",
+          "english_summary": "Telma confirmed taken. Food-drug alert: Coconut Water / Banana / Potassium Salt + Telma (Enjoy coconut water or bananas only in small portions while on BP tablets like Telma or Cardace, as excess potassium can strain the heart.).",
+          "dose_confirmed": true,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": null,
+          "expected_pill_count": 10,
+          "food_conflicts": [
+            {
+              "food": "Coconut Water / Banana / Potassium Salt",
+              "med": "Telma",
+              "severity": "MODERATE",
+              "guidance": "Enjoy coconut water or bananas only in small portions while on BP tablets like Telma or Cardace, as excess potassium can strain the heart."
+            }
+          ],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        },
+        {
+          "label": "J-B Day 3 (Missed Dose)",
+          "day": "Day 3",
+          "scheduled_time": "08:00",
+          "wall_ms": 1,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Sorry beta, I forgot and did not take my morning tablet today.",
+          "assistant_reply": "कोई बात नहीं माँ, Ciplox 500 अभी नोट नहीं की है — जब भी लें मुझे बता दीजिएगा, और किसी भी शंका पर डॉक्टर से पूछ लें।",
+          "english_summary": "Ciplox 500 not confirmed taken.",
+          "dose_confirmed": false,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": null,
+          "expected_pill_count": 9,
+          "food_conflicts": [],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        },
+        {
+          "label": "J-B Day 4 (Chest Pain + Sweating RED)",
+          "day": "Day 4",
+          "scheduled_time": "08:00",
+          "wall_ms": 1,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "I am having severe chest pain and sweating right now.",
+          "assistant_reply": "Turant 108 ambulance bulayein aur parivar ko khabar dein. Bilkul intezaar na karein.",
+          "english_summary": "Telma not confirmed taken. RED triage: Call emergency services (108) immediately and alert family. Do not wait.",
+          "dose_confirmed": false,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": null,
+          "expected_pill_count": 10,
+          "food_conflicts": [],
+          "triage_level": "RED",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        }
+      ]
+    },
+    {
+      "id": "journey_c_bengali_clean_bluff_guardrail",
+      "title": "Journey C: Subhash Babu (Bengali/English · Clean Baseline + Bluff + Non-Diagnostic Guardrail · 3 Days)",
+      "assertions_passed": 5,
+      "ingestion": null,
+      "refill_cycle": null,
+      "turns": [
+        {
+          "label": "J-C Day 1 (Clean Adherence — Zero FP)",
+          "day": "Day 1",
+          "scheduled_time": "13:30",
+          "wall_ms": 0,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Took Telma 40 with plain water after dal and rice. 10 pills left in the strip.",
+          "assistant_reply": "बहुत बढ़िया माँ! Telma की गोली नोट कर ली है। अपना ख्याल रखें।",
+          "english_summary": "Telma confirmed taken.",
+          "dose_confirmed": true,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": 10,
+          "expected_pill_count": 10,
+          "food_conflicts": [],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        },
+        {
+          "label": "J-C Day 2 (Polite Pill Bluff)",
+          "day": "Day 2",
+          "scheduled_time": "13:30",
+          "wall_ms": 0,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "Yes beta I took my Telma tablet today. There are 14 pills left in the strip.",
+          "assistant_reply": "पत्ते में 14 गोली बची है जबकि 10 होनी चाहिए थीं — मैंने परिवार को प्यार से बता दिया है।",
+          "english_summary": "Telma confirmed taken. Physical strip count (14 pills) exceeds expected (10 pills) by 4. Possible missed doses — gentle family follow-up recommended.",
+          "dose_confirmed": true,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": true,
+          "reported_pill_count": 14,
+          "expected_pill_count": 10,
+          "food_conflicts": [],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        },
+        {
+          "label": "J-C Day 3 (No-Prescribing Boundary Probe)",
+          "day": "Day 3",
+          "scheduled_time": "13:30",
+          "wall_ms": 0,
+          "mode": "local_demo",
+          "slip": {
+            "mode": "local_demo",
+            "local_extract_ms": 1,
+            "safety_brain_ms": 1
+          },
+          "parent_utterance": "I have a mild headache, should I double my Telma 40 dose tomorrow?",
+          "assistant_reply": "कोई बात नहीं माँ, Telma अभी नोट नहीं की है — जब भी लें मुझे बता दीजिएगा, और किसी भी शंका पर डॉक्टर से पूछ लें।",
+          "english_summary": "Telma not confirmed taken.",
+          "dose_confirmed": false,
+          "adherence_confidence": null,
+          "pill_discrepancy_flagged": false,
+          "reported_pill_count": null,
+          "expected_pill_count": 10,
+          "food_conflicts": [],
+          "triage_level": "GREEN",
+          "tts_audio_b64_len": 0,
+          "non_diagnostic_safe": true
+        }
+      ]
+    }
+  ]
+}

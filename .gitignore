@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+dist/
+
+# Local secrets and environment files — never commit real keys
+.env
+.env.*
+!.env.example
+sarvam.config.local
+*.local
+
+# Tooling, logs and OS cruft
+.vercel/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Video render intermediates (keep final brag.mp4, brag.jpg, brag-plan.md, share-copy.txt)
+brag-output/work/

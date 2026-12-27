@@ -1,0 +1,20 @@
+{
+  "name": "dawaisaathi",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DawaiSaathi — Mother-tongue voice medication companion (PWA) with deterministic Indian pharmacology safety brain & 9-product Sarvam AI stack.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev:api": "node server/index.js",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "node test/fuzzer.mjs",
+    "eval": "node evals/run_eval.mjs",
+    "eval:e2e": "node evals/e2e_simulation.mjs",
+    "eval:e2e:live": "node --env-file=sarvam.config.local evals/e2e_simulation.mjs --live",
+    "verify": "node test/fuzzer.mjs && node evals/run_eval.mjs && node test/smoke.mjs && node evals/e2e_simulation.mjs"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  }
+}

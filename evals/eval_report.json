@@ -1,0 +1,32 @@
+{
+  "benchmark": "prism_eval_50",
+  "run_at": "2026-12-27T09:51:05.584Z",
+  "total_cases": 50,
+  "passed_cases": 50,
+  "accuracy_pct": 100,
+  "red_flag_recall_pct": 100,
+  "red_flag_false_negative_rate_pct": 0,
+  "brier_score": 0.0011,
+  "by_category": {
+    "ocr_gate": {
+      "total": 10,
+      "passed": 10
+    },
+    "duplicate_salt": {
+      "total": 10,
+      "passed": 10
+    },
+    "food_drug": {
+      "total": 10,
+      "passed": 10
+    },
+    "pill_bluff": {
+      "total": 10,
+      "passed": 10
+    },
+    "triage": {
+      "total": 10,
+      "passed": 10
+    }
+  }
+}

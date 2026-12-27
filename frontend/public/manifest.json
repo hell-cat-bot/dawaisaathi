@@ -1,0 +1,18 @@
+{
+  "name": "DawaiSaathi — Mother-Tongue Medication Companion",
+  "short_name": "DawaiSaathi",
+  "description": "Mother-tongue voice calls for elderly Indian parents, deterministic Indian food-drug safety checks, and a live English family dashboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F0E8",
+  "theme_color": "#1D4B3C",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

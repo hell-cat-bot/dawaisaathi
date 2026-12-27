@@ -1,0 +1,93 @@
+{
+  "non_diagnostic_disclaimer": "DawaiSaathi is a non-diagnostic medication adherence and safety monitor. It never diagnoses medical conditions or prescribes treatments. Always consult a licensed doctor or call 108 in an emergency.",
+  "red_flags": [
+    {
+      "id": "chest_pain",
+      "keywords": ["chest pain", "chest tightness", "seene mein dard", "chhati mein dard", "pressure in chest", "left arm pain", "buke byatha", "nenju vali"],
+      "label": "Chest Pain / Tightness",
+      "requires_med_class": null,
+      "action_en": "Call emergency services (108) immediately and alert family. Do not wait.",
+      "action_hi": "Turant 108 ambulance bulayein aur parivar ko khabar dein. Bilkul intezaar na karein."
+    },
+    {
+      "id": "stroke_signs",
+      "keywords": ["face drooping", "slurred speech", "one side weakness", "arm weakness", "bolne mein dikkat", "haath sunn", "muh teda"],
+      "label": "Sudden Unilateral Weakness / Slurred Speech",
+      "requires_med_class": null,
+      "action_en": "Call emergency services (108) immediately. Possible stroke warning signs.",
+      "action_hi": "Turant 108 par call karein aur aspatal le jayein — yeh gambhir sanket hain."
+    },
+    {
+      "id": "severe_breathing",
+      "keywords": ["cant breathe", "shortness of breath", "saans phool", "saans lene mein dikkat", "breathless", "gasping", "muchu vida mudiyala"],
+      "label": "Severe Shortness of Breath",
+      "requires_med_class": null,
+      "action_en": "Call emergency services (108) immediately and notify family.",
+      "action_hi": "Saans lene mein zyada dikkat ho toh turant 108 par call karein."
+    },
+    {
+      "id": "acute_hypoglycemia",
+      "keywords": ["dizzy", "chakkar", "sweating", "paseena", "shaky", "kaanp", "trembling", "mayakkam", "vervai", "matha ghora", "confused", "faint"],
+      "label": "Suspected Low Blood Sugar (Hypoglycemia Pattern)",
+      "requires_med_class": ["diabetes_sulfonylurea"],
+      "action_en": "High priority: Dizziness/sweating while on Glimepiride (especially after a skipped meal). Check blood sugar immediately, notify family SOS, and call 108 if fainting or confused.",
+      "action_hi": "Savdhaan: Sugar ki goli ke saath chakkar aur paseena aana low sugar ka sanket ho sakta hai. Parivar ko turant alert bhej diya hai — sugar check karein aur halat bigde toh 108 bulayein."
+    },
+    {
+      "id": "active_bleeding",
+      "keywords": ["black stool", "blood in vomit", "blood in urine", "uncontrolled bleeding", "khoon ki ulti", "kaala potty"],
+      "label": "Possible Bleeding While on Blood Thinner",
+      "requires_med_class": ["antiplatelet", "antiplatelet_statin", "anticoagulant_vka"],
+      "action_en": "Urgent: Possible bleeding while taking a blood thinner. Seek emergency medical care (108) and notify family immediately.",
+      "action_hi": "Zaroori: Khoon patla karne ki dawai ke saath bleeding ke sanket hain — turant doctor ya 108 se sampark karein."
+    }
+  ],
+  "amber_flags": [
+    {
+      "id": "acei_dry_cough",
+      "keywords": ["dry cough", "sukhi khansi", "khansi", "persistent cough", "varattu irumal"],
+      "label": "Persistent Dry Cough (ACE Inhibitor Check)",
+      "requires_med_class": ["bp_acei"],
+      "action_en": "Dry cough can be a known side effect of ACE-inhibitor BP medicines (like Cardace/Envas). Schedule a review with the prescribing doctor — do not stop BP tablets on your own.",
+      "action_hi": "Sukhi khansi BP ki kuch dawaiyon ka asar ho sakti hai. Apne doctor se salah lein, par goli khud se band na karein."
+    },
+    {
+      "id": "bp_dizziness",
+      "keywords": ["dizzy", "chakkar", "lightheaded", "standing up dizzy", "mayakkam", "matha ghora"],
+      "label": "Postural Dizziness (BP / Alpha-Blocker Check)",
+      "requires_med_class": ["bp_arb", "bp_ccb", "bp_arb_ccb", "bp_acei", "alpha_blocker", "diuretic"],
+      "action_en": "Sit or lie down safely and hydrate. Because blood pressure tablets are active, log BP reading and consult the prescribing doctor if dizziness repeats.",
+      "action_hi": "Aaram se baith jayein aur paani piyein. BP check karwayein aur chakkar baar-baar aaye toh doctor ko dikhayein."
+    },
+    {
+      "id": "ankle_swelling",
+      "keywords": ["swollen feet", "ankle swelling", "pair mein sujan", "sujan", "edema"],
+      "label": "Ankle / Foot Swelling (CCB / Fluid Check)",
+      "requires_med_class": ["bp_ccb", "bp_arb_ccb", "diuretic"],
+      "action_en": "Ankle swelling can be associated with Amlodipine or fluid retention. Flagged for doctor review this week.",
+      "action_hi": "Pairon mein sujan ki jankari parivar aur doctor report mein likh di hai — is hafte doctor ko dikhayein."
+    },
+    {
+      "id": "statin_muscle_pain",
+      "keywords": ["muscle pain", "body ache", "cramp", "badan dard", "maspeshi dard", "leg pain"],
+      "label": "Unexplained Muscle Pain (Statin Check)",
+      "requires_med_class": ["statin", "antiplatelet_statin"],
+      "action_en": "Ongoing muscle aches while on cholesterol medicine should be discussed with the prescribing doctor.",
+      "action_hi": "Cholesterol ki goli ke saath lagatar badan ya maspeshi dard ho toh doctor se baat karein."
+    },
+    {
+      "id": "gi_upset",
+      "keywords": ["nausea", "vomiting", "stomach pain", "pet dard", "ulti", "acidity", "burning stomach"],
+      "label": "Stomach Upset / Acidity",
+      "requires_med_class": null,
+      "action_en": "Logged for family follow-up. Confirm whether post-meal (PC) tablets were taken after food; consult doctor if symptoms persist.",
+      "action_hi": "Pet mein dikkat note kar li hai. Khane ke baad wali goli khana kha kar hi lein aur aaram na mile toh doctor se milein."
+    }
+  ],
+  "green_default": {
+    "label": "Routine Observation Logged",
+    "action_en": "No urgent red flags detected. Logged to the 7-Day Silent Drift timeline for your next routine doctor visit.",
+    "action_hi": "Koi gambhir khatra nahi dikh raha. Maine aaj ki tabiyat diary mein likh li hai aur bacchon ko bhej di hai."
+  },
+  "silent_drift_threshold_days": 3
+}
